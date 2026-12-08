@@ -6,7 +6,7 @@ class_name LobbyMenuView
 func _process(delta: float) -> void:
 	state_machine.process(delta)
 
-func _physics_process(delta: float) -> void:	
+func _physics_process(delta: float) -> void:
 	state_machine.physics_process(delta)
 
 func change_lobby_menu_screen(menuEnum: Enums.LobbyMenuScreens) -> void:
