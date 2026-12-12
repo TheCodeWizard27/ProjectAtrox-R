@@ -43,31 +43,54 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="GridContainer" type="GridContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer" unique_id=1241130364]
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer" unique_id=2105797747]
 layout_mode = 2
-columns = 3
 
-[node name="VBoxContainer2" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer" unique_id=391564826]
+[node name="VBoxContainer2" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1515490480]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SelectLobbyButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2" unique_id=1771343225]
+[node name="SelectLobbyButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1592801967]
 layout_mode = 2
 text = "Select Lobby"
 
-[node name="CreateLobbyButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2" unique_id=23470354]
+[node name="CreateLobbyButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1993814405]
 layout_mode = 2
 text = "Create Lobby"
 
-[node name="PlayOfflineButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2" unique_id=1306951602]
+[node name="PlayOfflineButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=19465989]
 layout_mode = 2
 text = "Play Offline"
 
-[node name="HubConfigurationButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2" unique_id=96723075]
+[node name="HubConfigurationButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1638381558]
 layout_mode = 2
 text = "Hub Configuration"
 
-[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2/SelectLobbyButton" to="." method="navigation_action" binds= [1]]
-[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2/CreateLobbyButton" to="." method="navigation_action" binds= [2]]
-[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2/PlayOfflineButton" to="." method="navigation_action" binds= [3]]
-[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/GridContainer/VBoxContainer2/HubConfigurationButton" to="." method="navigation_action" binds= [4]]
+[node name="Spacer" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=941483355]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1578438967]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1363845184]
+layout_mode = 2
+
+[node name="OptionButton" type="OptionButton" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=1598088664]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+search_bar_enabled = true
+item_count = 1
+popup/item_0/text = "Test"
+popup/item_0/id = 0
+
+[node name="Button" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2072258136]
+layout_mode = 2
+text = "+"
+
+[node name="Spacer2" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1598440527]
+custom_minimum_size = Vector2(64, 0)
+layout_mode = 2
