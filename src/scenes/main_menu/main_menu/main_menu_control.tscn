@@ -62,9 +62,9 @@ text = "Create Lobby"
 layout_mode = 2
 text = "Play Offline"
 
-[node name="HubConfigurationButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1638381558]
+[node name="SettingsButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=1638381558]
 layout_mode = 2
-text = "Hub Configuration"
+text = "Settings"
 
 [node name="Spacer" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=941483355]
 custom_minimum_size = Vector2(64, 0)
@@ -87,10 +87,16 @@ item_count = 1
 popup/item_0/text = "Test"
 popup/item_0/id = 0
 
-[node name="Button" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2072258136]
+[node name="NewCharacterButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2072258136]
 layout_mode = 2
 text = "+"
 
 [node name="Spacer2" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1598440527]
 custom_minimum_size = Vector2(64, 0)
 layout_mode = 2
+
+[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/SelectLobbyButton" to="." method="_on_select_lobby_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/CreateLobbyButton" to="." method="_on_create_lobby_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PlayOfflineButton" to="." method="_on_play_offline_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/SettingsButton" to="." method="_on_settings_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer/NewCharacterButton" to="." method="_on_new_character_button_pressed"]

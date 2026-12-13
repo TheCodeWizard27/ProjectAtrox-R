@@ -7,6 +7,7 @@ class_name CreateLobbyMenuControl
 @onready var password_container = %PasswordContainer
 @onready var error_container = %PasswordValidationContainer
 
+signal back_button_pressed()
 signal lobby_create_requested(create_data: CreateLobbyData)
 
 func reset() -> void:
@@ -35,3 +36,6 @@ func show_error_container() -> void:
 
 func private_checkbox_toggle() -> void:
 	password_container.visible = private_toggle_checkbox.button_pressed
+
+func _on_back_button_pressed() -> void:
+	back_button_pressed.emit()

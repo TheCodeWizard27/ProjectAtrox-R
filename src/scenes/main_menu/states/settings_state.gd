@@ -1,4 +1,5 @@
-extends LobbyState
+class_name SettingsState
+extends MainMenuState
 
 @export var menu_control: ConfigureHubMenuControl
 
