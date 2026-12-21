@@ -1,6 +1,7 @@
 extends LobbyControl
 class_name SelectLobbyMenuControl
 
+@onready var header_control: HeaderControl = %HeaderControl
 @onready var lobby_container = %LobbyContainer
 @onready var no_lobbies_control = %NoLobbiesControl
 @onready var password_container = %PasswordContainer
@@ -10,7 +11,7 @@ class_name SelectLobbyMenuControl
 signal lobby_clicked(lobby: LobbyListEntry, password: String)
 signal back_button_pressed()
 
-var _lobby_container_scene = preload('res://src/scenes/ui_components/card_control_component/card_control_component.tscn')
+var _lobby_container_scene = preload('res://src/scenes/ui_controls/card_control/card_control.tscn')
 var selected_lobby = LobbyListEntry
 
 func init_lobby_list(lobbies: Array[LobbyListEntry]) -> void:

@@ -10,6 +10,7 @@ const NEW_CHARACTER: NodePath = ^'CharacterCreation'
 var transition_state_result: StateResult = StateResult.continue_result
 
 var _menu_control: LobbyControl
+var _header_control: HeaderControl
 var _back_button_signal: Signal
 
 func init_for_control(menu_control: LobbyControl):
@@ -23,14 +24,23 @@ func enter(_msg: Dictionary = {}) -> void:
 	if (_back_button_signal):
 		_back_button_signal.connect(_on_back_button_pressed)
 	
+	if (_header_control):
+		_header_control.home_button.pressed.connect(_on_home_button_pressed)
+	
 func exit() -> void:
 	_menu_control.visible = false
 	
 	if (_back_button_signal):
 		_back_button_signal.disconnect(_on_back_button_pressed)
+	
+	if (_header_control):
+		_header_control.home_button.pressed.disconnect(_on_home_button_pressed)
 
 func init_back_button(back_button_signal: Signal) -> void:
 	_back_button_signal = back_button_signal
+
+func init_header(header: HeaderControl) -> void:
+	_header_control = header
 
 func update(_delta: float) -> StateResult:
 	if (transition_state_result != StateResult.continue_result):
@@ -56,6 +66,9 @@ func get_address() -> AddressInfo:
 	
 	var local_ip = IpHelper.get_local_ip()
 	return AddressInfo.new(public_ip, public_port, local_ip, configuration.multiplayer_port)
+
+func _on_home_button_pressed() -> void:
+	transition_state_result = StateResult.transition_to(MainMenuState.MAIN_MENU)
 
 func _on_back_button_pressed() -> void:
 	transition_state_result = StateResult.transition_to(MainMenuState.MAIN_MENU)

@@ -1,6 +1,7 @@
 extends LobbyControl
 class_name CreateLobbyMenuControl
 
+@onready var header_control: HeaderControl = %HeaderControl
 @onready var lobby_name_control: LineEdit = %LobbyNameEdit
 @onready var password_control: LineEdit = %PasswordEdit
 @onready var private_toggle_checkbox = %PrivateToggleCheckbox

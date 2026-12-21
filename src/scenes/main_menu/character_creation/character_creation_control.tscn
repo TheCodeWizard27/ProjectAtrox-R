@@ -2,10 +2,10 @@
 
 [ext_resource type="Script" uid="uid://crxy4sqqf7fir" path="res://src/scenes/main_menu/character_creation/character_creation_control.gd" id="1_x73g7"]
 [ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_iaudo"]
-[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_components/header_component/header_component.tscn" id="3_jn3of"]
+[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_jn3of"]
 [ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="4_t4wwm"]
-[ext_resource type="PackedScene" uid="uid://dklula3es4w21" path="res://src/scenes/ui_components/footer_button_component/footer_button_component.tscn" id="5_degta"]
-[ext_resource type="PackedScene" uid="uid://cbekqnhp16yl5" path="res://src/scenes/player/player.tscn" id="5_o75li"]
+[ext_resource type="PackedScene" uid="uid://dl7757r85c4p" path="res://src/assets/models/player/base_mesh.tscn" id="5_40ohi"]
+[ext_resource type="PackedScene" uid="uid://bc73jj3rnddkq" path="res://src/scenes/areas/environment/area_environment.tscn" id="6_o75li"]
 
 [node name="CharacterCreationControl" type="Control" unique_id=572103495]
 layout_mode = 3
@@ -34,9 +34,10 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer" unique_id=59833823]
 layout_mode = 2
 
-[node name="HeaderComponent" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_jn3of")]
+[node name="HeaderControl" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_jn3of")]
+unique_name_in_owner = true
 layout_mode = 2
-current_menu_string = "Configure Hub"
+current_menu_string = "Character Creation"
 
 [node name="MarginContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=1194263751]
 layout_mode = 2
@@ -114,25 +115,114 @@ layout_mode = 2
 size_flags_vertical = 3
 
 [node name="SubViewport" type="SubViewport" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer" unique_id=1526451352]
-transparent_bg = true
 handle_input_locally = false
 size = Vector2i(363, 429)
 render_target_update_mode = 4
 
 [node name="Camera3D" type="Camera3D" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1720382521]
 transform = Transform3D(1, 0, 0, 0, 0.9721745, 0.23425762, 0, -0.23425762, 0.9721745, 0, 0.6460993, 1.9602282)
+cull_mask = 524288
 
-[node name="Player" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=788727283 instance=ExtResource("5_o75li")]
-transform = Transform3D(0.9996427, 0, 0.02672753, 0, 1, 0, -0.02672753, 0, 0.9996427, 0, -0.98626614, 0)
+[node name="BaseMesh" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=276777726 instance=ExtResource("5_40ohi")]
+transform = Transform3D(-4.371139e-08, 0, -1, 0.011236131, 0.99993694, -4.9114823e-10, 0.99993694, -0.011236131, -4.370863e-08, 0, -0.74363744, 0.38386774)
 
-[node name="FooterButtonComponent" parent="MenuBackground" unique_id=1747840785 instance=ExtResource("5_degta")]
-layout_mode = 0
-offset_left = 895.0
-offset_top = 590.0
-offset_right = 1124.0
-offset_bottom = 624.0
-reject_string = "Back"
-accept_string = "Save Changes"
+[node name="Skeleton3D" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig" parent_id_path=PackedInt32Array(276777726, 1143062797) index="0" unique_id=694088653]
+bones/0/position = Vector3(0, 1.1161939, -0.055200003)
+bones/0/rotation = Quaternion(0.1975385, 1.1686028e-07, 2.3548424e-08, 0.9802951)
+bones/0/skin_scale = Vector3(1, 1, 1)
+bones/1/rotation = Quaternion(0.22220828, 0.7507654, 0.45850676, -0.42041215)
+bones/1/skin_scale = Vector3(1, 1, 1)
+bones/2/skin_scale = Vector3(1, 1, 1)
+bones/3/rotation = Quaternion(-0.13978064, -1.1803898e-07, -1.6663149e-08, 0.9901826)
+bones/3/skin_scale = Vector3(1, 1, 1)
+bones/4/skin_scale = Vector3(1, 1, 1)
+bones/5/skin_scale = Vector3(1, 1, 1)
+bones/6/position = Vector3(0.11840001, -0.012645775, -0.054050967)
+bones/6/scale = Vector3(1, 1.0000001, 0.9999999)
+bones/6/skin_scale = Vector3(1, 1, 1)
+bones/7/position = Vector3(-0.11839999, -0.012645692, -0.05405093)
+bones/7/scale = Vector3(1, 1.0000001, 0.9999999)
+bones/7/skin_scale = Vector3(1, 1, 1)
+bones/8/skin_scale = Vector3(1, 1, 1)
+bones/9/position = Vector3(-0.04667005, 0.17428261, -0.0057982565)
+bones/9/rotation = Quaternion(-0.3568171, 0.5034545, -0.4198376, 0.6655461)
+bones/9/skin_scale = Vector3(1, 1, 1)
+bones/10/rotation = Quaternion(0.002549366, -0.15028499, -0.035658006, 0.9879962)
+bones/10/skin_scale = Vector3(1, 1, 1)
+bones/11/skin_scale = Vector3(1, 1, 1)
+bones/12/rotation = Quaternion(0.011669753, 0.0018655605, -0.07525473, 0.99709433)
+bones/12/skin_scale = Vector3(1, 1, 1)
+bones/13/skin_scale = Vector3(1, 1, 1)
+bones/14/rotation = Quaternion(0.011669753, 0.0018655605, -0.07525473, 0.99709433)
+bones/14/skin_scale = Vector3(1, 1, 1)
+bones/15/skin_scale = Vector3(1, 1, 1)
+bones/16/position = Vector3(0.046670035, 0.1742826, -0.005798126)
+bones/16/rotation = Quaternion(-0.40136102, -0.51927096, 0.30291623, 0.6910202)
+bones/16/skin_scale = Vector3(1, 1, 1)
+bones/17/rotation = Quaternion(0.000784719, 0.14982155, 0.07677608, 0.98572737)
+bones/17/skin_scale = Vector3(1, 1, 1)
+bones/18/skin_scale = Vector3(1, 1, 1)
+bones/19/rotation = Quaternion(-0.23168898, -0.060117465, -0.07166991, 0.96828175)
+bones/19/skin_scale = Vector3(1, 1, 1)
+bones/20/skin_scale = Vector3(1, 1, 1)
+bones/21/rotation = Quaternion(-0.23168898, -0.060117465, -0.07166991, 0.96828175)
+bones/21/skin_scale = Vector3(1, 1, 1)
+bones/22/rotation = Quaternion(0.34966454, 1.17587454e-07, 4.408726e-08, 0.936875)
+bones/22/skin_scale = Vector3(1, 1, 1)
+bones/23/rotation = Quaternion(-0.030278886, -1.1534811e-07, -4.5794557e-10, 0.99954146)
+bones/23/skin_scale = Vector3(1, 1, 1)
+bones/24/rotation = Quaternion(0.9955993, -1.3146629e-08, -1.1849875e-07, 0.09371204)
+bones/24/skin_scale = Vector3(1, 1, 1)
+bones/25/skin_scale = Vector3(1, 1, 1)
+bones/26/rotation = Quaternion(0.9935958, -1.4354625e-08, -1.1846969e-07, 0.11299299)
+bones/26/skin_scale = Vector3(1, 1, 1)
+bones/27/skin_scale = Vector3(1, 1, 1)
+bones/28/rotation = Quaternion(-0.019518431, -1.1536609e-07, 5.4899267e-09, 0.9998095)
+bones/28/skin_scale = Vector3(1, 1, 1)
+bones/29/rotation = Quaternion(0.97243226, -0.022743285, 0.0055124345, 0.23200838)
+bones/29/skin_scale = Vector3(1, 1, 1)
+bones/30/rotation = Quaternion(0.058953706, -0.0014634966, -0.023355912, 0.9979864)
+bones/30/skin_scale = Vector3(1, 1, 1)
+bones/31/rotation = Quaternion(-0.59817654, 1.5300732e-06, -1.2850126e-06, 0.80136436)
+bones/31/skin_scale = Vector3(1, 1, 1)
+bones/32/skin_scale = Vector3(1, 1, 1)
+bones/33/skin_scale = Vector3(1, 1, 1)
+bones/34/rotation = Quaternion(0.97243226, 0.022743242, -0.005512214, 0.23200841)
+bones/34/skin_scale = Vector3(1, 1, 1)
+bones/35/rotation = Quaternion(0.05895372, 0.0014635099, 0.023355931, 0.9979864)
+bones/35/skin_scale = Vector3(1, 1, 1)
+bones/36/rotation = Quaternion(-0.59817654, -1.5306811e-06, 1.2851821e-06, 0.80136436)
+bones/36/skin_scale = Vector3(1, 1, 1)
+bones/37/skin_scale = Vector3(1, 1, 1)
+bones/38/rotation = Quaternion(-7.10682e-08, 0.99381065, -0.111087166, -3.392231e-06)
+bones/38/skin_scale = Vector3(1, 1, 1)
 
-[connection signal="home_button_pressed" from="MenuBackground/MarginContainer/VBoxContainer/HeaderComponent" to="." method="navigation_action" binds= [0]]
-[connection signal="reject_button_pressed" from="MenuBackground/FooterButtonComponent" to="." method="navigation_action" binds= [0]]
+[node name="Face" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="0" unique_id=142203759]
+layers = 524288
+
+[node name="Head" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="1" unique_id=1587111019]
+layers = 524288
+
+[node name="LowerBody" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="2" unique_id=924927236]
+layers = 524288
+
+[node name="UpperBody" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="3" unique_id=1782537524]
+layers = 524288
+
+[node name="AnimationPlayer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh" index="1" unique_id=708241742]
+reset_on_save = false
+autoplay = &"Idle"
+
+[node name="AreaEnvironment" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1183075330 instance=ExtResource("6_o75li")]
+time = 0.905
+
+[node name="Sun" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="1" unique_id=697688009]
+transform = Transform3D(0.8873895, -0.19726002, 0.41668728, -0.08096417, 0.8231083, 0.56208336, -0.4538553, -0.53252375, 0.7144465, 0, 0, 0)
+layers = 524288
+
+[node name="Moon" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="2" unique_id=427706088]
+transform = Transform3D(1, 0, 0, 0, -0.8270805, -0.5620832, 0, 0.5620832, -0.8270805, 0, 0, 0)
+layers = 524288
+
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment"]

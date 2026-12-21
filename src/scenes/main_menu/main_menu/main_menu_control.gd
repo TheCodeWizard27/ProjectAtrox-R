@@ -1,6 +1,8 @@
 extends LobbyControl
 class_name MainMenuControl
 
+@onready var header_control: HeaderControl = %HeaderControl
+
 signal select_lobby_button_pressed()
 signal create_lobby_button_pressed()
 signal play_offline_button_pressed()
