@@ -1,0 +1,80 @@
+[gd_scene format=3 uid="uid://bjuvmj5jmysnm"]
+
+[ext_resource type="Script" uid="uid://d1oep5cjeank" path="res://src/scenes/ui_controls/character_control/character_control.gd" id="1_hxk8u"]
+[ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="1_l3jfh"]
+[ext_resource type="PackedScene" uid="uid://d0akbmx40iljs" path="res://src/scenes/player/model/player_model.tscn" id="2_hxk8u"]
+[ext_resource type="PackedScene" uid="uid://bc73jj3rnddkq" path="res://src/scenes/areas/environment/area_environment.tscn" id="3_wkna8"]
+
+[node name="CharacterControl" type="PanelContainer" unique_id=1756642142 node_paths=PackedStringArray("player_model")]
+size_flags_horizontal = 3
+size_flags_vertical = 0
+script = ExtResource("1_hxk8u")
+player_model = NodePath("MarginContainer/SubViewportContainer/SubViewport/PlayerModel")
+
+[node name="NinePatchRect" type="NinePatchRect" parent="." unique_id=956916292]
+layout_mode = 2
+texture = ExtResource("1_l3jfh")
+region_rect = Rect2(0, 0, 21, 20)
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 13
+
+[node name="MarginContainer" type="MarginContainer" parent="." unique_id=276909072]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="SubViewportContainer" type="SubViewportContainer" parent="MarginContainer" unique_id=968937237]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 3
+
+[node name="SubViewport" type="SubViewport" parent="MarginContainer/SubViewportContainer" unique_id=1548208895]
+own_world_3d = true
+handle_input_locally = false
+size = Vector2i(363, 429)
+render_target_update_mode = 4
+
+[node name="Camera3D" type="Camera3D" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=441832866]
+transform = Transform3D(1, 0, 0, 0, 0.95248973, 0.30457085, 0, -0.30457085, 0.9524897, 0, 0.9641154, 1.9602282)
+cull_mask = 524288
+
+[node name="PlayerModel" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=1834277870 instance=ExtResource("2_hxk8u")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -0.7397172, 0.37975883)
+visual_layer = 20
+
+[node name="Face" parent="MarginContainer/SubViewportContainer/SubViewport/PlayerModel/metarig/Skeleton3D" parent_id_path=PackedInt32Array(1834277870, 845730503) index="0" unique_id=1303843791]
+layers = 524288
+
+[node name="Head" parent="MarginContainer/SubViewportContainer/SubViewport/PlayerModel/metarig/Skeleton3D" parent_id_path=PackedInt32Array(1834277870, 845730503) index="1" unique_id=953616756]
+layers = 524288
+
+[node name="LowerBody" parent="MarginContainer/SubViewportContainer/SubViewport/PlayerModel/metarig/Skeleton3D" parent_id_path=PackedInt32Array(1834277870, 845730503) index="2" unique_id=1563809343]
+layers = 524288
+
+[node name="UpperBody" parent="MarginContainer/SubViewportContainer/SubViewport/PlayerModel/metarig/Skeleton3D" parent_id_path=PackedInt32Array(1834277870, 845730503) index="3" unique_id=1616917530]
+layers = 524288
+
+[node name="AnimationPlayer" parent="MarginContainer/SubViewportContainer/SubViewport/PlayerModel" index="1" unique_id=862926886]
+reset_on_save = false
+
+[node name="AreaEnvironment" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=1183075330 instance=ExtResource("3_wkna8")]
+time = 0.905
+
+[node name="Sun" parent="MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="1" unique_id=697688009]
+transform = Transform3D(0.8873895, -0.19726002, 0.41668728, -0.08096417, 0.8231083, 0.56208336, -0.4538553, -0.53252375, 0.7144465, 0, 0, 0)
+layers = 524288
+
+[node name="Moon" parent="MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="2" unique_id=427706088]
+transform = Transform3D(1, 0, 0, 0, -0.8270805, -0.5620832, 0, 0.5620832, -0.8270805, 0, 0, 0)
+layers = 524288
+
+[connection signal="gui_input" from="MarginContainer/SubViewportContainer" to="." method="_on_sub_viewport_container_gui_input"]
+
+[editable path="MarginContainer/SubViewportContainer/SubViewport/PlayerModel"]
+[editable path="MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment"]

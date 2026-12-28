@@ -4,8 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_iaudo"]
 [ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_jn3of"]
 [ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="4_t4wwm"]
-[ext_resource type="PackedScene" uid="uid://dl7757r85c4p" path="res://src/assets/models/player/base_mesh.tscn" id="5_40ohi"]
-[ext_resource type="PackedScene" uid="uid://bc73jj3rnddkq" path="res://src/scenes/areas/environment/area_environment.tscn" id="6_o75li"]
+[ext_resource type="PackedScene" uid="uid://bjuvmj5jmysnm" path="res://src/scenes/ui_controls/character_control/character_control.tscn" id="5_40ohi"]
 
 [node name="CharacterCreationControl" type="Control" unique_id=572103495]
 layout_mode = 3
@@ -78,23 +77,20 @@ theme_override_constants/margin_top = 8
 theme_override_constants/margin_right = 8
 theme_override_constants/margin_bottom = 8
 
-[node name="HostConfigContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=2045304707]
+[node name="Fields" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=2045304707]
 layout_mode = 2
 size_flags_horizontal = 3
 size_flags_vertical = 0
 
-[node name="HostAdressContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HostConfigContainer" unique_id=1614958883]
+[node name="NameField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1614958883]
 layout_mode = 2
 
-[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HostConfigContainer/HostAdressContainer" unique_id=991749793]
-layout_mode = 2
-text = "Name"
-
-[node name="Spacer" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HostConfigContainer/HostAdressContainer" unique_id=272710355]
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/NameField" unique_id=991749793]
 layout_mode = 2
 size_flags_horizontal = 3
+text = "Name"
 
-[node name="HostAddressInput" type="LineEdit" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/HostConfigContainer/HostAdressContainer" unique_id=1638361622]
+[node name="NameInput" type="LineEdit" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/NameField" unique_id=1638361622]
 unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
@@ -102,127 +98,97 @@ alignment = 3
 max_length = 30
 expand_to_text_length = true
 
+[node name="ClassField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=188759706]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField" unique_id=1510285649]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Class"
+
+[node name="ClassOptionButton" type="OptionButton" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField" unique_id=1533948131]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "Warrior"
+popup/item_0/id = 0
+popup/item_1/text = "Ranger"
+popup/item_1/id = 1
+popup/item_2/text = "Mage"
+popup/item_2/id = 2
+
+[node name="HairTypeField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1654134804]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField" unique_id=1069732683]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hair"
+
+[node name="HairOptionButton" type="OptionButton" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField" unique_id=211457112]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 4
+popup/item_0/text = "None"
+popup/item_0/id = 0
+popup/item_1/text = "Hair 1"
+popup/item_1/id = 1
+popup/item_2/text = "Hair 2"
+popup/item_2/id = 2
+popup/item_3/text = "Hair 3"
+popup/item_3/id = 3
+
+[node name="HeightField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=450009252]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField" unique_id=1123308380]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Height"
+
+[node name="HeightSlider" type="HSlider" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField" unique_id=949812738]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.95
+max_value = 1.05
+step = 0.025
+value = 1.0
+
+[node name="WidthField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1456623994]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField" unique_id=1631128427]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Width"
+
+[node name="WidthSlider" type="HSlider" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField" unique_id=1832552814]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.8
+max_value = 1.2
+step = 0.05
+value = 1.0
+
 [node name="Placeholder" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1643787504]
+visible = false
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=272121103]
+[node name="VBoxContainer3" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1314201607]
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="SubViewportContainer" type="SubViewportContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1908226626]
+[node name="CharacterControl" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1756642142 instance=ExtResource("5_40ohi")]
 layout_mode = 2
-size_flags_vertical = 3
 
-[node name="SubViewport" type="SubViewport" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer" unique_id=1526451352]
-handle_input_locally = false
-size = Vector2i(363, 429)
-render_target_update_mode = 4
+[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField/ClassOptionButton" to="." method="_on_hair_option_button_item_selected"]
+[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField/HairOptionButton" to="." method="_on_hair_option_button_item_selected"]
+[connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField/HeightSlider" to="." method="_on_height_slider_value_changed"]
+[connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField/WidthSlider" to="." method="_on_width_slider_value_changed"]
 
-[node name="Camera3D" type="Camera3D" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1720382521]
-transform = Transform3D(1, 0, 0, 0, 0.9721745, 0.23425762, 0, -0.23425762, 0.9721745, 0, 0.6460993, 1.9602282)
-cull_mask = 524288
-
-[node name="BaseMesh" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=276777726 instance=ExtResource("5_40ohi")]
-transform = Transform3D(-4.371139e-08, 0, -1, 0.011236131, 0.99993694, -4.9114823e-10, 0.99993694, -0.011236131, -4.370863e-08, 0, -0.74363744, 0.38386774)
-
-[node name="Skeleton3D" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig" parent_id_path=PackedInt32Array(276777726, 1143062797) index="0" unique_id=694088653]
-bones/0/position = Vector3(0, 1.1161939, -0.055200003)
-bones/0/rotation = Quaternion(0.1975385, 1.1686028e-07, 2.3548424e-08, 0.9802951)
-bones/0/skin_scale = Vector3(1, 1, 1)
-bones/1/rotation = Quaternion(0.22220828, 0.7507654, 0.45850676, -0.42041215)
-bones/1/skin_scale = Vector3(1, 1, 1)
-bones/2/skin_scale = Vector3(1, 1, 1)
-bones/3/rotation = Quaternion(-0.13978064, -1.1803898e-07, -1.6663149e-08, 0.9901826)
-bones/3/skin_scale = Vector3(1, 1, 1)
-bones/4/skin_scale = Vector3(1, 1, 1)
-bones/5/skin_scale = Vector3(1, 1, 1)
-bones/6/position = Vector3(0.11840001, -0.012645775, -0.054050967)
-bones/6/scale = Vector3(1, 1.0000001, 0.9999999)
-bones/6/skin_scale = Vector3(1, 1, 1)
-bones/7/position = Vector3(-0.11839999, -0.012645692, -0.05405093)
-bones/7/scale = Vector3(1, 1.0000001, 0.9999999)
-bones/7/skin_scale = Vector3(1, 1, 1)
-bones/8/skin_scale = Vector3(1, 1, 1)
-bones/9/position = Vector3(-0.04667005, 0.17428261, -0.0057982565)
-bones/9/rotation = Quaternion(-0.3568171, 0.5034545, -0.4198376, 0.6655461)
-bones/9/skin_scale = Vector3(1, 1, 1)
-bones/10/rotation = Quaternion(0.002549366, -0.15028499, -0.035658006, 0.9879962)
-bones/10/skin_scale = Vector3(1, 1, 1)
-bones/11/skin_scale = Vector3(1, 1, 1)
-bones/12/rotation = Quaternion(0.011669753, 0.0018655605, -0.07525473, 0.99709433)
-bones/12/skin_scale = Vector3(1, 1, 1)
-bones/13/skin_scale = Vector3(1, 1, 1)
-bones/14/rotation = Quaternion(0.011669753, 0.0018655605, -0.07525473, 0.99709433)
-bones/14/skin_scale = Vector3(1, 1, 1)
-bones/15/skin_scale = Vector3(1, 1, 1)
-bones/16/position = Vector3(0.046670035, 0.1742826, -0.005798126)
-bones/16/rotation = Quaternion(-0.40136102, -0.51927096, 0.30291623, 0.6910202)
-bones/16/skin_scale = Vector3(1, 1, 1)
-bones/17/rotation = Quaternion(0.000784719, 0.14982155, 0.07677608, 0.98572737)
-bones/17/skin_scale = Vector3(1, 1, 1)
-bones/18/skin_scale = Vector3(1, 1, 1)
-bones/19/rotation = Quaternion(-0.23168898, -0.060117465, -0.07166991, 0.96828175)
-bones/19/skin_scale = Vector3(1, 1, 1)
-bones/20/skin_scale = Vector3(1, 1, 1)
-bones/21/rotation = Quaternion(-0.23168898, -0.060117465, -0.07166991, 0.96828175)
-bones/21/skin_scale = Vector3(1, 1, 1)
-bones/22/rotation = Quaternion(0.34966454, 1.17587454e-07, 4.408726e-08, 0.936875)
-bones/22/skin_scale = Vector3(1, 1, 1)
-bones/23/rotation = Quaternion(-0.030278886, -1.1534811e-07, -4.5794557e-10, 0.99954146)
-bones/23/skin_scale = Vector3(1, 1, 1)
-bones/24/rotation = Quaternion(0.9955993, -1.3146629e-08, -1.1849875e-07, 0.09371204)
-bones/24/skin_scale = Vector3(1, 1, 1)
-bones/25/skin_scale = Vector3(1, 1, 1)
-bones/26/rotation = Quaternion(0.9935958, -1.4354625e-08, -1.1846969e-07, 0.11299299)
-bones/26/skin_scale = Vector3(1, 1, 1)
-bones/27/skin_scale = Vector3(1, 1, 1)
-bones/28/rotation = Quaternion(-0.019518431, -1.1536609e-07, 5.4899267e-09, 0.9998095)
-bones/28/skin_scale = Vector3(1, 1, 1)
-bones/29/rotation = Quaternion(0.97243226, -0.022743285, 0.0055124345, 0.23200838)
-bones/29/skin_scale = Vector3(1, 1, 1)
-bones/30/rotation = Quaternion(0.058953706, -0.0014634966, -0.023355912, 0.9979864)
-bones/30/skin_scale = Vector3(1, 1, 1)
-bones/31/rotation = Quaternion(-0.59817654, 1.5300732e-06, -1.2850126e-06, 0.80136436)
-bones/31/skin_scale = Vector3(1, 1, 1)
-bones/32/skin_scale = Vector3(1, 1, 1)
-bones/33/skin_scale = Vector3(1, 1, 1)
-bones/34/rotation = Quaternion(0.97243226, 0.022743242, -0.005512214, 0.23200841)
-bones/34/skin_scale = Vector3(1, 1, 1)
-bones/35/rotation = Quaternion(0.05895372, 0.0014635099, 0.023355931, 0.9979864)
-bones/35/skin_scale = Vector3(1, 1, 1)
-bones/36/rotation = Quaternion(-0.59817654, -1.5306811e-06, 1.2851821e-06, 0.80136436)
-bones/36/skin_scale = Vector3(1, 1, 1)
-bones/37/skin_scale = Vector3(1, 1, 1)
-bones/38/rotation = Quaternion(-7.10682e-08, 0.99381065, -0.111087166, -3.392231e-06)
-bones/38/skin_scale = Vector3(1, 1, 1)
-
-[node name="Face" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="0" unique_id=142203759]
-layers = 524288
-
-[node name="Head" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="1" unique_id=1587111019]
-layers = 524288
-
-[node name="LowerBody" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="2" unique_id=924927236]
-layers = 524288
-
-[node name="UpperBody" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh/metarig/Skeleton3D" index="3" unique_id=1782537524]
-layers = 524288
-
-[node name="AnimationPlayer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh" index="1" unique_id=708241742]
-reset_on_save = false
-autoplay = &"Idle"
-
-[node name="AreaEnvironment" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport" unique_id=1183075330 instance=ExtResource("6_o75li")]
-time = 0.905
-
-[node name="Sun" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="1" unique_id=697688009]
-transform = Transform3D(0.8873895, -0.19726002, 0.41668728, -0.08096417, 0.8231083, 0.56208336, -0.4538553, -0.53252375, 0.7144465, 0, 0, 0)
-layers = 524288
-
-[node name="Moon" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="2" unique_id=427706088]
-transform = Transform3D(1, 0, 0, 0, -0.8270805, -0.5620832, 0, 0.5620832, -0.8270805, 0, 0, 0)
-layers = 524288
-
-[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/BaseMesh"]
-[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/SubViewportContainer/SubViewport/AreaEnvironment"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/PlayerModel"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment"]

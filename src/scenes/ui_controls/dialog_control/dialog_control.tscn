@@ -1,0 +1,136 @@
+[gd_scene format=3 uid="uid://baxc1dx7qms4l"]
+
+[ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="1_3hgmc"]
+[ext_resource type="Script" uid="uid://bmmbybmtmbxla" path="res://src/scenes/ui_controls/dialog_control/dialog_control.gd" id="1_xfs4w"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_pw52r"]
+bg_color = Color(0.17754668, 0.24059895, 0.31778848, 0.5568628)
+
+[sub_resource type="Animation" id="Animation_xfs4w"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:size")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(440, 78)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:theme_override_styles/panel:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Color(0.17754668, 0.24059895, 0.31778848, 0.5568628)]
+}
+
+[sub_resource type="Animation" id="Animation_1r1v7"]
+resource_name = "show_background"
+length = 0.46666667
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:size")
+tracks/0/interp = 2
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(1, 1),
+"update": 0,
+"values": [Vector2(440, 78), Vector2(1152, 648)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(".:theme_override_styles/panel:bg_color")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.16666667),
+"transitions": PackedFloat32Array(3.138338, 1),
+"update": 0,
+"values": [Color(0.1764706, 0.23921569, 0.31764707, 1), Color(0.17754668, 0.24059895, 0.31778848, 0.5568628)]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_md8vp"]
+_data = {
+&"RESET": SubResource("Animation_xfs4w"),
+&"show_background": SubResource("Animation_1r1v7")
+}
+
+[node name="Dialog" type="PanelContainer" unique_id=371846654]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 355.99976
+offset_top = 284.99966
+offset_right = -356.00024
+offset_bottom = -285.00034
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_styles/panel = SubResource("StyleBoxFlat_pw52r")
+script = ExtResource("1_xfs4w")
+
+[node name="PasswordValidationContainer" type="MarginContainer" parent="." unique_id=1718841973]
+layout_mode = 2
+size_flags_horizontal = 4
+size_flags_vertical = 4
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="PanelContainer" type="PanelContainer" parent="PasswordValidationContainer" unique_id=1608111071]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="PasswordValidationContainer/PanelContainer" unique_id=1308485713]
+layout_mode = 2
+texture = ExtResource("1_3hgmc")
+region_rect = Rect2(0, 0, 21, 20)
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 13
+
+[node name="MarginContainer" type="MarginContainer" parent="PasswordValidationContainer/PanelContainer" unique_id=551049312]
+custom_minimum_size = Vector2(424, 0)
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="VBoxContainer" type="VBoxContainer" parent="PasswordValidationContainer/PanelContainer/MarginContainer" unique_id=1503621559]
+layout_mode = 2
+
+[node name="TitleLabel" type="Label" parent="PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=1381227121]
+layout_mode = 2
+text = "Dialog"
+
+[node name="DialogOptionContainer" type="HBoxContainer" parent="PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer" unique_id=277611869]
+layout_mode = 2
+size_flags_horizontal = 8
+
+[node name="CancelButton" type="Button" parent="PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer/DialogOptionContainer" unique_id=169714162]
+layout_mode = 2
+text = "Cancel"
+
+[node name="OkButton" type="Button" parent="PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer/DialogOptionContainer" unique_id=2102164733]
+layout_mode = 2
+text = "Ok"
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=1591372964]
+libraries/ = SubResource("AnimationLibrary_md8vp")

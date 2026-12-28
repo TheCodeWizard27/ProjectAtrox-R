@@ -3,6 +3,7 @@
 [ext_resource type="Script" uid="uid://tgxlk31om13u" path="res://src/scenes/main_menu/main_menu/main_menu_control.gd" id="1_pfv28"]
 [ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_trn15"]
 [ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_csuwf"]
+[ext_resource type="PackedScene" uid="uid://bjuvmj5jmysnm" path="res://src/scenes/ui_controls/character_control/character_control.tscn" id="4_m5wcn"]
 
 [node name="MainMenuControl" type="Control" unique_id=357762632]
 layout_mode = 3
@@ -93,6 +94,9 @@ popup/item_0/id = 0
 [node name="NewCharacterButton" type="Button" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer/HBoxContainer" unique_id=2072258136]
 layout_mode = 2
 text = "+"
+
+[node name="CharacterControl" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer" unique_id=1756642142 instance=ExtResource("4_m5wcn")]
+layout_mode = 2
 
 [node name="Spacer2" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1598440527]
 custom_minimum_size = Vector2(64, 0)
