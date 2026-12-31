@@ -2,9 +2,9 @@
 
 [ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="1_eefva"]
 [ext_resource type="Script" uid="uid://boibij5w3xv3b" path="res://src/scenes/main_menu/create_lobby/create_lobby_menu_control.gd" id="1_uhpe5"]
-[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_components/header_component/header_component.tscn" id="3_b5cra"]
+[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_b5cra"]
 [ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="3_dajey"]
-[ext_resource type="PackedScene" uid="uid://dklula3es4w21" path="res://src/scenes/ui_components/footer_button_component/footer_button_component.tscn" id="4_08miq"]
+[ext_resource type="PackedScene" uid="uid://baxc1dx7qms4l" path="res://src/scenes/ui_controls/dialog_control/dialog_control.tscn" id="5_b5cra"]
 
 [node name="CreateLobbyMenuControl" type="Control" unique_id=836866758]
 layout_mode = 3
@@ -23,7 +23,6 @@ layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
-offset_bottom = -59.0
 grow_horizontal = 2
 grow_vertical = 2
 theme_override_constants/margin_left = 16
@@ -34,7 +33,8 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer" unique_id=1697185694]
 layout_mode = 2
 
-[node name="HeaderComponent" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_b5cra")]
+[node name="HeaderControl" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_b5cra")]
+unique_name_in_owner = true
 layout_mode = 2
 current_menu_string = "Create lobby"
 
@@ -129,52 +129,33 @@ unique_name_in_owner = true
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="PasswordValidationContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=2082308723]
-unique_name_in_owner = true
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer" unique_id=402910963]
 layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 16
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 16
+size_flags_vertical = 8
+alignment = 2
 
-[node name="PanelContainer" type="PanelContainer" parent="MenuBackground/MarginContainer/VBoxContainer/PasswordValidationContainer" unique_id=2057862122]
+[node name="BackButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=137311868]
 layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
+text = "Back"
 
-[node name="NinePatchRect" type="NinePatchRect" parent="MenuBackground/MarginContainer/VBoxContainer/PasswordValidationContainer/PanelContainer" unique_id=973058211]
+[node name="CreateLobbyButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1863497091]
 layout_mode = 2
-texture = ExtResource("3_dajey")
-region_rect = Rect2(0, 0, 21, 20)
-patch_margin_left = 14
-patch_margin_top = 13
-patch_margin_right = 14
-patch_margin_bottom = 13
+text = "Create Lobby"
 
-[node name="MarginContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer/PasswordValidationContainer/PanelContainer" unique_id=18941017]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 0
-theme_override_constants/margin_left = 8
-theme_override_constants/margin_top = 8
-theme_override_constants/margin_right = 8
-theme_override_constants/margin_bottom = 8
+[node name="Dialog" parent="MenuBackground" unique_id=371846654 instance=ExtResource("5_b5cra")]
+visible = false
+layout_mode = 1
 
-[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/PasswordValidationContainer/PanelContainer/MarginContainer" unique_id=1646377224]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.7058824, 0.043137256, 0.043137256, 1)
+[node name="TitleLabel" parent="MenuBackground/Dialog/PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer" parent_id_path=PackedInt32Array(371846654, 1503621559) index="0" unique_id=1381227121]
+theme_override_colors/font_color = Color(1, 0.043137256, 0.043137256, 1)
 text = "Lobby Name or Password Empty or missing!"
 
-[node name="FooterButtonComponent" parent="MenuBackground" unique_id=1974797460 instance=ExtResource("4_08miq")]
-layout_mode = 0
-offset_left = 895.0
-offset_top = 590.0
-offset_right = 1124.0
-offset_bottom = 624.0
-reject_string = "Back"
-accept_string = "Create Lobby"
+[node name="CancelButton" parent="MenuBackground/Dialog/PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer/DialogOptionContainer" parent_id_path=PackedInt32Array(371846654, 277611869) index="0" unique_id=169714162]
+visible = false
 
-[connection signal="home_button_pressed" from="MenuBackground/MarginContainer/VBoxContainer/HeaderComponent" to="." method="navigation_action" binds= [0]]
 [connection signal="pressed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/PanelContainer/MarginContainer/LobbyConfigContainer/PrivateContainer/PrivateToggleCheckbox" to="." method="private_checkbox_toggle"]
-[connection signal="accept_button_pressed" from="MenuBackground/FooterButtonComponent" to="." method="_on_create_lobby_button_pressed"]
-[connection signal="reject_button_pressed" from="MenuBackground/FooterButtonComponent" to="." method="navigation_action" binds= [0]]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/CreateLobbyButton" to="." method="_on_create_lobby_button_pressed"]
+[connection signal="pressed" from="MenuBackground/Dialog/PasswordValidationContainer/PanelContainer/MarginContainer/VBoxContainer/DialogOptionContainer/OkButton" to="." method="_on_error_ok_button_pressed"]
+
+[editable path="MenuBackground/Dialog"]

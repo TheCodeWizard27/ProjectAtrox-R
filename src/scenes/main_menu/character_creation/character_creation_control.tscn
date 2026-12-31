@@ -1,0 +1,216 @@
+[gd_scene format=3 uid="uid://bbgm46mschn7q"]
+
+[ext_resource type="Script" uid="uid://crxy4sqqf7fir" path="res://src/scenes/main_menu/character_creation/character_creation_control.gd" id="1_x73g7"]
+[ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_iaudo"]
+[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_jn3of"]
+[ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="4_t4wwm"]
+[ext_resource type="PackedScene" uid="uid://bjuvmj5jmysnm" path="res://src/scenes/ui_controls/character_control/character_control.tscn" id="5_40ohi"]
+
+[node name="CharacterCreationControl" type="Control" unique_id=572103495]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_x73g7")
+
+[node name="MenuBackground" parent="." unique_id=748186360 instance=ExtResource("2_iaudo")]
+layout_mode = 1
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuBackground" unique_id=754873295]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 16
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 16
+
+[node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer" unique_id=59833823]
+layout_mode = 2
+
+[node name="HeaderControl" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_jn3of")]
+unique_name_in_owner = true
+layout_mode = 2
+current_menu_string = "Character Creation"
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=1194263751]
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer" unique_id=973988161]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=2066197498]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="PanelContainer" type="PanelContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2" unique_id=535691032]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="NinePatchRect" type="NinePatchRect" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer" unique_id=1085203160]
+layout_mode = 2
+texture = ExtResource("4_t4wwm")
+region_rect = Rect2(0, 0, 21, 20)
+patch_margin_left = 14
+patch_margin_top = 13
+patch_margin_right = 14
+patch_margin_bottom = 13
+
+[node name="MarginContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer" unique_id=717211631]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+theme_override_constants/margin_left = 8
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 8
+theme_override_constants/margin_bottom = 8
+
+[node name="Fields" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer" unique_id=2045304707]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 0
+
+[node name="NameField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1614958883]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/NameField" unique_id=991749793]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Name"
+
+[node name="NameInput" type="LineEdit" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/NameField" unique_id=1638361622]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+alignment = 3
+max_length = 30
+expand_to_text_length = true
+
+[node name="ClassField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=188759706]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField" unique_id=1510285649]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Class"
+
+[node name="ClassOptionButton" type="OptionButton" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField" unique_id=1533948131]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 3
+popup/item_0/text = "Warrior"
+popup/item_0/id = 0
+popup/item_1/text = "Ranger"
+popup/item_1/id = 1
+popup/item_2/text = "Mage"
+popup/item_2/id = 2
+
+[node name="HairTypeField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1654134804]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField" unique_id=1069732683]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Hair"
+
+[node name="HairOptionButton" type="OptionButton" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField" unique_id=211457112]
+layout_mode = 2
+size_flags_horizontal = 3
+selected = 0
+item_count = 4
+popup/item_0/text = "None"
+popup/item_0/id = 0
+popup/item_1/text = "Hair 1"
+popup/item_1/id = 1
+popup/item_2/text = "Hair 2"
+popup/item_2/id = 2
+popup/item_3/text = "Hair 3"
+popup/item_3/id = 3
+
+[node name="HeightField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=450009252]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField" unique_id=1123308380]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Height"
+
+[node name="HeightSlider" type="HSlider" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField" unique_id=949812738]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.95
+max_value = 1.05
+step = 0.025
+value = 1.0
+
+[node name="WidthField" type="HBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields" unique_id=1456623994]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField" unique_id=1631128427]
+layout_mode = 2
+size_flags_horizontal = 3
+text = "Width"
+
+[node name="WidthSlider" type="HSlider" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField" unique_id=1832552814]
+layout_mode = 2
+size_flags_horizontal = 3
+min_value = 0.8
+max_value = 1.2
+step = 0.05
+value = 1.0
+
+[node name="Placeholder" type="Control" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1643787504]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer" unique_id=1314201607]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="CharacterControl" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1756642142 instance=ExtResource("5_40ohi")]
+unique_name_in_owner = true
+layout_mode = 2
+
+[node name="Sun" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" parent_id_path=PackedInt32Array(1756642142, 1183075330) index="1" unique_id=697688009]
+transform = Transform3D(0.8806671, -0.12891908, 0.4558564, -0.08857494, 0.90048134, 0.42577922, -0.46538118, -0.4153474, 0.7816052, 0, 0, 0)
+
+[node name="Moon" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" parent_id_path=PackedInt32Array(1756642142, 1183075330) index="2" unique_id=427706088]
+transform = Transform3D(1, 0, 0, 0, 0.9048268, -0.4257792, 0, 0.4257792, 0.9048268, 0, 0, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer" unique_id=1449435001]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 2
+
+[node name="BackButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1113557391]
+layout_mode = 2
+text = "Back"
+
+[node name="CreateButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1284775275]
+layout_mode = 2
+text = "Create"
+
+[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField/ClassOptionButton" to="." method="_on_class_option_button_item_selected"]
+[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField/HairOptionButton" to="." method="_on_hair_option_button_item_selected"]
+[connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField/HeightSlider" to="." method="_on_height_slider_value_changed"]
+[connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField/WidthSlider" to="." method="_on_width_slider_value_changed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/CreateButton" to="." method="_on_create_button_pressed"]
+
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/PlayerModel"]
+[editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment"]

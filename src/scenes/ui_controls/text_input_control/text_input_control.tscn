@@ -1,8 +1,8 @@
 [gd_scene format=3 uid="uid://cxie1x0s04m85"]
 
-[ext_resource type="Script" uid="uid://0dpb73j2mho7" path="res://src/scenes/ui_components/text_input_component/text_input_component.gd" id="1_hmta4"]
+[ext_resource type="Script" uid="uid://0dpb73j2mho7" path="res://src/scenes/ui_controls/text_input_control/text_input_control.gd" id="1_hmta4"]
 
-[node name="TextInputComponent" type="Control" unique_id=989521119]
+[node name="TextInputControl" type="Control" unique_id=989521119]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0

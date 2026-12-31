@@ -1,21 +1,20 @@
 [gd_scene format=3 uid="uid://wliy5rvr2mq0"]
 
-[ext_resource type="Script" uid="uid://dgrb1iflsi3xa" path="res://src/scenes/main_menu/configure_hub/configure_hub_control.gd" id="1_4evy1"]
-[ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_enanu"]
-[ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="3_ixdqm"]
-[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_components/header_component/header_component.tscn" id="3_nh3du"]
-[ext_resource type="PackedScene" uid="uid://dklula3es4w21" path="res://src/scenes/ui_components/footer_button_component/footer_button_component.tscn" id="4_x3lss"]
+[ext_resource type="Script" uid="uid://dgrb1iflsi3xa" path="res://src/scenes/main_menu/settings/settings_control.gd" id="1_ppt48"]
+[ext_resource type="PackedScene" uid="uid://d1h5rvtj5hxrr" path="res://src/assets/ui_components/MenuBackground.tscn" id="2_o7uug"]
+[ext_resource type="PackedScene" uid="uid://dbvlyh2umgwu0" path="res://src/scenes/ui_controls/header_control/header_control.tscn" id="3_ppt48"]
+[ext_resource type="Texture2D" uid="uid://dk618wghh1p84" path="res://src/assets/textures/border.png" id="4_1dpv4"]
 
-[node name="ConfigureHubControl" type="Control" unique_id=572103495]
+[node name="SettingsControl" type="Control" unique_id=572103495]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-script = ExtResource("1_4evy1")
+script = ExtResource("1_ppt48")
 
-[node name="MenuBackground" parent="." unique_id=748186360 instance=ExtResource("2_enanu")]
+[node name="MenuBackground" parent="." unique_id=748186360 instance=ExtResource("2_o7uug")]
 layout_mode = 1
 
 [node name="MarginContainer" type="MarginContainer" parent="MenuBackground" unique_id=754873295]
@@ -33,9 +32,10 @@ theme_override_constants/margin_bottom = 16
 [node name="VBoxContainer" type="VBoxContainer" parent="MenuBackground/MarginContainer" unique_id=59833823]
 layout_mode = 2
 
-[node name="HeaderComponent" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_nh3du")]
+[node name="HeaderControl" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=7175755 instance=ExtResource("3_ppt48")]
+unique_name_in_owner = true
 layout_mode = 2
-current_menu_string = "Configure Hub"
+current_menu_string = "Settings"
 
 [node name="MarginContainer" type="MarginContainer" parent="MenuBackground/MarginContainer/VBoxContainer" unique_id=1194263751]
 layout_mode = 2
@@ -59,7 +59,7 @@ size_flags_vertical = 0
 
 [node name="NinePatchRect" type="NinePatchRect" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer" unique_id=1085203160]
 layout_mode = 2
-texture = ExtResource("3_ixdqm")
+texture = ExtResource("4_1dpv4")
 region_rect = Rect2(0, 0, 21, 20)
 patch_margin_left = 14
 patch_margin_top = 13
@@ -114,15 +114,13 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 
-[node name="FooterButtonComponent" parent="MenuBackground" unique_id=1747840785 instance=ExtResource("4_x3lss")]
-layout_mode = 0
-offset_left = 895.0
-offset_top = 590.0
-offset_right = 1124.0
-offset_bottom = 624.0
-reject_string = "Back"
-accept_string = "Save Changes"
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer" unique_id=1551187598]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 2
 
-[connection signal="home_button_pressed" from="MenuBackground/MarginContainer/VBoxContainer/HeaderComponent" to="." method="navigation_action" binds= [0]]
-[connection signal="accept_button_pressed" from="MenuBackground/FooterButtonComponent" to="." method="save_changes"]
-[connection signal="reject_button_pressed" from="MenuBackground/FooterButtonComponent" to="." method="navigation_action" binds= [0]]
+[node name="BackButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1781166015]
+layout_mode = 2
+text = "Back"
+
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]

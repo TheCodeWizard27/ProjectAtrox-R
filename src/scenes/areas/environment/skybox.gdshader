@@ -55,10 +55,10 @@ group_uniforms settings;
 // Source: https://kelvinvanhoorn.com/2022/03/17/skybox-tutorial-part-1/
 float sphere_intersect( vec3 view_dir, vec3 sphere_pos, float radius )
 {
-    float b = dot( -sphere_pos, view_dir );
-    float c = dot( -sphere_pos, -sphere_pos ) - pow( radius, 2 );
-    float h = pow( b, 2 ) - c;
-    return h < 0.0 ? -1.0 : -b - sqrt( h );
+	float b = dot( -sphere_pos, view_dir );
+	float c = dot( -sphere_pos, -sphere_pos ) - pow( radius, 2 );
+	float h = pow( b, 2 ) - c;
+	return h < 0.0 ? -1.0 : -b - sqrt( h );
 }
 
 void sky()

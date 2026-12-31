@@ -1,0 +1,15 @@
+[gd_resource type="StandardMaterial3D" format=3 uid="uid://blkiftr30rbqc"]
+
+[ext_resource type="Texture2D" uid="uid://c8rxqaaw0dbj7" path="res://src/assets/models/player/textures/T_Face.png" id="1_eo51l"]
+
+[resource]
+resource_name = "M_Face"
+transparency = 1
+cull_mode = 2
+albedo_texture = ExtResource("1_eo51l")
+emission_enabled = true
+emission = Color(1, 1, 1, 1)
+emission_energy_multiplier = 0.5
+emission_operator = 1
+emission_texture = ExtResource("1_eo51l")
+texture_filter = 2

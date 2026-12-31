@@ -1,6 +1,6 @@
 class_name StoredPlayerStatus
-
-var name: String = "Default"
+ 
+@export var name: String = "Default"
 var combat_class: Enums.CombatClasses = Enums.CombatClasses.WARRIOR
 var play_time: float = 0
 var currency: int = 0
