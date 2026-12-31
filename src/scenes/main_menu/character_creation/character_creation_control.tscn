@@ -182,12 +182,34 @@ layout_mode = 2
 size_flags_horizontal = 3
 
 [node name="CharacterControl" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3" unique_id=1756642142 instance=ExtResource("5_40ohi")]
+unique_name_in_owner = true
 layout_mode = 2
 
-[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField/ClassOptionButton" to="." method="_on_hair_option_button_item_selected"]
+[node name="Sun" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" parent_id_path=PackedInt32Array(1756642142, 1183075330) index="1" unique_id=697688009]
+transform = Transform3D(0.8806671, -0.12891908, 0.4558564, -0.08857494, 0.90048134, 0.42577922, -0.46538118, -0.4153474, 0.7816052, 0, 0, 0)
+
+[node name="Moon" parent="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" parent_id_path=PackedInt32Array(1756642142, 1183075330) index="2" unique_id=427706088]
+transform = Transform3D(1, 0, 0, 0, 0.9048268, -0.4257792, 0, 0.4257792, 0.9048268, 0, 0, 0)
+
+[node name="HBoxContainer" type="HBoxContainer" parent="MenuBackground/MarginContainer" unique_id=1449435001]
+layout_mode = 2
+size_flags_vertical = 8
+alignment = 2
+
+[node name="BackButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1113557391]
+layout_mode = 2
+text = "Back"
+
+[node name="CreateButton" type="Button" parent="MenuBackground/MarginContainer/HBoxContainer" unique_id=1284775275]
+layout_mode = 2
+text = "Create"
+
+[connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/ClassField/ClassOptionButton" to="." method="_on_class_option_button_item_selected"]
 [connection signal="item_selected" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HairTypeField/HairOptionButton" to="." method="_on_hair_option_button_item_selected"]
 [connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/HeightField/HeightSlider" to="." method="_on_height_slider_value_changed"]
 [connection signal="value_changed" from="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer2/PanelContainer/MarginContainer/Fields/WidthField/WidthSlider" to="." method="_on_width_slider_value_changed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/BackButton" to="." method="_on_back_button_pressed"]
+[connection signal="pressed" from="MenuBackground/MarginContainer/HBoxContainer/CreateButton" to="." method="_on_create_button_pressed"]
 
 [editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl"]
 [editable path="MenuBackground/MarginContainer/VBoxContainer/MarginContainer/HBoxContainer/VBoxContainer3/CharacterControl/MarginContainer/SubViewportContainer/SubViewport/PlayerModel"]

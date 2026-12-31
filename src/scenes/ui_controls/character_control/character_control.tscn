@@ -64,14 +64,14 @@ layers = 524288
 reset_on_save = false
 
 [node name="AreaEnvironment" parent="MarginContainer/SubViewportContainer/SubViewport" unique_id=1183075330 instance=ExtResource("3_wkna8")]
-time = 0.905
+time = 0.57
 
 [node name="Sun" parent="MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="1" unique_id=697688009]
-transform = Transform3D(0.8873895, -0.19726002, 0.41668728, -0.08096417, 0.8231083, 0.56208336, -0.4538553, -0.53252375, 0.7144465, 0, 0, 0)
+transform = Transform3D(0.8806672, -0.12891911, -0.45585638, 0.088574894, -0.9004814, 0.42577925, -0.46538123, -0.41534743, -0.78160524, 0, 0, 0)
 layers = 524288
 
 [node name="Moon" parent="MarginContainer/SubViewportContainer/SubViewport/AreaEnvironment" index="2" unique_id=427706088]
-transform = Transform3D(1, 0, 0, 0, -0.8270805, -0.5620832, 0, 0.5620832, -0.8270805, 0, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 0.9048269, -0.4257792, 0, 0.4257792, 0.9048269, 0, 0, 0)
 layers = 524288
 
 [connection signal="gui_input" from="MarginContainer/SubViewportContainer" to="." method="_on_sub_viewport_container_gui_input"]

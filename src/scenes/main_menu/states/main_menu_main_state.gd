@@ -14,6 +14,7 @@ func enter(msg: Dictionary = {}) -> void:
 	menu_control.play_offline_button_pressed.connect(_on_play_offline_button_pressed)
 	menu_control.settings_button_pressed.connect(navigate_to.bind(MainMenuState.SETTINGS))
 	menu_control.new_character_button_pressed.connect(navigate_to.bind(MainMenuState.NEW_CHARACTER))
+	load_characters()
 
 func exit() -> void:
 	super.exit()
@@ -28,4 +29,7 @@ func navigate_to(next_state: NodePath) -> void:
 
 func _on_play_offline_button_pressed() -> void:
 	Events.scene_change_requested.emit(Locations.location_table.get(Locations.LocationEnum.HUB).path, {})
-	
+
+func load_characters() -> void:
+	var characters = SaveHelper.load_characters()
+	menu_control.update_character_option_button(characters)
